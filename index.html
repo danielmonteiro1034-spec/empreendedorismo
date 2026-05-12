@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Commonplace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,500;0,9..40,700;1,9..40,300&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --orange:#E85C0D;
+  --orange-light:#FFF0E6;
+  --orange-mid:#FFCBA4;
+  --cream:#F9F5EE;
+  --cream-dark:#EDE8DF;
+  --ink:#1A1410;
+  --ink-mid:#4A3F36;
+  --ink-light:#8C7B6E;
+  --white:#FFFFFF;
+  --green:#1A7A4A;
+  --green-light:#E3F4EC;
+  --blue:#1A5FA8;
+  --blue-light:#E6F1FF;
+  --red:#C0392B;
+  --red-light:#FDEAEA;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;display:flex;overflow-x:hidden}
+
+/* SIDEBAR */
+.sidebar{width:240px;min-height:100vh;background:var(--ink);display:flex;flex-direction:column;padding:0;flex-shrink:0;position:sticky;top:0;height:100vh}
+.sidebar-logo{padding:28px 24px 20px;border-bottom:1px solid rgba(255,255,255,0.07)}
+.logo-mark{width:36px;height:36px;background:var(--orange);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:#fff;margin-bottom:10px}
+.logo-name{font-family:'Syne',sans-serif;font-weight:800;font-size:16px;color:#fff;letter-spacing:-0.3px}
+.logo-sub{font-size:11px;color:rgba(255,255,255,0.4);margin-top:2px}
+.sidebar-nav{padding:16px 12px;flex:1}
+.nav-label{font-size:10px;color:rgba(255,255,255,0.3);letter-spacing:0.12em;text-transform:uppercase;padding:0 12px;margin:16px 0 6px}
+.nav-btn{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:10px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:500;transition:all 0.15s;background:transparent;color:rgba(255,255,255,0.55);text-align:left}
+.nav-btn:hover{background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.85)}
+.nav-btn.active{background:var(--orange);color:#fff}
+.nav-btn .icon{font-size:16px;width:18px;text-align:center}
+.nav-btn .badge{margin-left:auto;background:rgba(255,255,255,0.15);font-size:10px;padding:2px 7px;border-radius:20px}
+.nav-btn.active .badge{background:rgba(255,255,255,0.25)}
+
+.sidebar-bottom{padding:16px;border-top:1px solid rgba(255,255,255,0.07)}
+.user-card{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;background:rgba(255,255,255,0.06)}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#E85C0D,#C0392B);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;flex-shrink:0}
+.user-name{font-size:13px;font-weight:500;color:#fff}
+.user-role{font-size:11px;color:rgba(255,255,255,0.4)}
+
+/* MAIN */
+.main{flex:1;overflow-y:auto;min-width:0}
+
+/* PAGES */
+.page{display:none;padding:28px 32px;max-width:1100px}
+.page.active{display:block}
+
+/* TOP BAR */
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.page-title{font-family:'Syne',sans-serif;font-weight:800;font-size:26px;color:var(--ink);letter-spacing:-0.5px}
+.topbar-actions{display:flex;gap:10px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:10px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:500;transition:all 0.15s}
+.btn-primary{background:var(--orange);color:#fff}
+.btn-primary:hover{background:#d14e00}
+.btn-ghost{background:transparent;color:var(--ink-mid);border:1.5px solid var(--cream-dark)}
+.btn-ghost:hover{background:var(--cream-dark)}
+
+/* CARDS */
+.card{background:#fff;border-radius:16px;border:1px solid rgba(0,0,0,0.06);padding:20px}
+.card-sm{border-radius:12px;padding:14px 16px}
+
+/* ============ HOME PAGE ============ */
+.hero-strip{background:var(--ink);border-radius:20px;padding:28px 32px;margin-bottom:24px;position:relative;overflow:hidden}
+.hero-strip::before{content:'';position:absolute;right:-40px;top:-40px;width:250px;height:250px;background:radial-gradient(circle,rgba(232,92,13,0.3) 0%,transparent 70%)}
+.hero-tag{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--orange);font-weight:500;margin-bottom:10px}
+.hero-h1{font-family:'Syne',sans-serif;font-weight:800;font-size:32px;color:#fff;letter-spacing:-0.5px;line-height:1.15;max-width:480px}
+.hero-sub{color:rgba(255,255,255,0.5);font-size:14px;margin-top:10px;max-width:400px;line-height:1.6}
+.hero-row{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.chip{padding:8px 14px;border-radius:8px;font-size:12.5px;font-weight:500;cursor:pointer;transition:all 0.15s}
+.chip-orange{background:var(--orange);color:#fff}
+.chip-outline{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);border:1px solid rgba(255,255,255,0.15)}
+.chip-outline:hover{background:rgba(255,255,255,0.15)}
+
+.home-grid{display:grid;grid-template-columns:1fr 320px;gap:20px}
+.feed-area{display:flex;flex-direction:column;gap:16px}
+.side-area{display:flex;flex-direction:column;gap:16px}
+
+.compose-box{background:#fff;border-radius:16px;border:1px solid rgba(0,0,0,0.06);padding:18px 20px}
+.compose-row{display:flex;gap:12px;align-items:center}
+.compose-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#E85C0D,#C0392B);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#fff;flex-shrink:0}
+.compose-input{flex:1;background:var(--cream);border:none;border-radius:24px;padding:10px 16px;font-family:'DM Sans',sans-serif;font-size:13.5px;color:var(--ink);outline:none}
+.compose-input::placeholder{color:var(--ink-light)}
+.compose-actions{display:flex;gap:8px;margin-top:14px;padding-left:52px}
+.compose-chip{padding:7px 13px;border-radius:8px;border:none;font-family:'DM Sans',sans-serif;font-size:12.5px;font-weight:500;cursor:pointer;transition:all 0.15s}
+
+.post-card{background:#fff;border-radius:16px;border:1px solid rgba(0,0,0,0.06);padding:20px}
+.post-header{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.post-avatar{width:40px;height:40px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#fff}
+.post-name{font-weight:700;font-size:14px;color:var(--ink)}
+.post-meta{font-size:12px;color:var(--ink-light);margin-top:1px}
+.post-text{font-size:14.5px;color:var(--ink-mid);line-height:1.65;margin-bottom:14px}
+.kit-embed{background:var(--orange-light);border:1px solid var(--orange-mid);border-radius:12px;padding:16px}
+.kit-embed-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.kit-embed-name{font-weight:700;font-size:14px;color:var(--ink)}
+.kit-embed-sub{font-size:12px;color:var(--ink-light);margin-top:1px}
+.kit-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.kit-stat{background:#fff;border-radius:8px;padding:10px;text-align:center}
+.kit-stat-n{font-weight:700;font-size:18px;color:var(--ink)}
+.kit-stat-l{font-size:11px;color:var(--ink-light)}
+.post-actions{display:flex;gap:16px;margin-top:14px}
+.post-action{background:none;border:none;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--ink-light);cursor:pointer;padding:6px 0;transition:color 0.15s}
+.post-action:hover{color:var(--orange)}
+.post-tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500;margin-bottom:6px}
+
+.plan-card{background:#fff;border-radius:16px;border:1px solid rgba(0,0,0,0.06);overflow:hidden}
+.plan-header{padding:16px 20px;border-bottom:1px solid var(--cream-dark);display:flex;align-items:center;justify-content:space-between}
+.plan-title{font-weight:700;font-size:15px;color:var(--ink)}
+.plan-sub{font-size:12px;color:var(--ink-light);margin-top:1px}
+.progress-pill{background:var(--green-light);color:var(--green);font-size:12px;font-weight:500;padding:4px 12px;border-radius:20px}
+.plan-body{padding:14px 20px;display:flex;flex-direction:column;gap:10px}
+.plan-item{background:var(--cream);border-radius:10px;padding:12px 14px}
+.plan-item-time{font-size:11px;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px}
+.plan-item-text{font-size:13px;color:var(--ink-mid)}
+
+.notas-mini{background:#fff;border-radius:16px;border:1px solid rgba(0,0,0,0.06);overflow:hidden}
+.notas-header{padding:14px 18px;border-bottom:1px solid var(--cream-dark)}
+.notas-list{padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.nota-item{border-radius:10px;padding:11px 14px}
+.nota-item.danger{background:var(--red-light);border:1px solid #fbc5c5}
+.nota-item.ok{background:var(--cream);border:1px solid transparent}
+.nota-name{font-size:13px;font-weight:700;color:var(--ink)}
+.nota-val{font-size:12px;margin-top:2px}
+.nota-val.danger{color:var(--red)}
+.nota-val.ok{color:var(--ink-light)}
+
+/* ============ MATÉRIAS PAGE ============ */
+.materias-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-bottom:24px}
+.materia-card{background:#fff;border-radius:16px;border:1px solid rgba(0,0,0,0.06);padding:20px;cursor:pointer;transition:all 0.15s;position:relative;overflow:hidden}
+.materia-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.08)}
+.materia-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%}
+.materia-card.red::before{background:#E85C0D}
+.materia-card.blue::before{background:#1A5FA8}
+.materia-card.green::before{background:#1A7A4A}
+.materia-card.purple::before{background:#7C3AED}
+.materia-card.yellow::before{background:#D97706}
+.materia-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:14px}
+.materia-name{font-weight:700;font-size:15px;color:var(--ink);margin-bottom:4px}
+.materia-sub{font-size:12.5px;color:var(--ink-light);margin-bottom:12px}
+.nota-bar-wrap{height:4px;background:var(--cream-dark);border-radius:4px;overflow:hidden;margin-bottom:6px}
+.nota-bar-fill{height:100%;border-radius:4px;transition:width 0.5s}
+.nota-row{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-light)}
+.nota-score{font-weight:700;color:var(--ink)}
+.next-prova{background:var(--orange-light);border-radius:8px;padding:8px 10px;font-size:12px;color:var(--orange);font-weight:500;margin-top:10px}
+
+/* ============ FLASHCARDS PAGE ============ */
+.fc-area{display:flex;flex-direction:column;align-items:center;gap:20px}
+.fc-progress{width:100%;max-width:600px;display:flex;align-items:center;gap:12px}
+.fc-dots{display:flex;gap:6px;flex:1}
+.fc-dot{height:5px;border-radius:5px;transition:all 0.3s}
+.fc-count{font-size:13px;color:var(--ink-light);font-weight:500}
+.fc-card-wrap{width:100%;max-width:600px;perspective:1000px}
+.fc-card{width:100%;min-height:260px;border-radius:20px;cursor:pointer;position:relative;transform-style:preserve-3d;transition:transform 0.5s cubic-bezier(.4,0,.2,1)}
+.fc-card.flipped{transform:rotateY(180deg)}
+.fc-front,.fc-back{position:absolute;inset:0;border-radius:20px;padding:32px;display:flex;flex-direction:column;backface-visibility:hidden}
+.fc-front{background:var(--ink);justify-content:space-between}
+.fc-back{background:#fff;border:2px solid var(--orange);transform:rotateY(180deg);justify-content:space-between}
+.fc-label{font-size:11px;text-transform:uppercase;letter-spacing:0.1em;font-weight:500}
+.fc-front .fc-label{color:rgba(255,255,255,0.4)}
+.fc-back .fc-label{color:var(--orange)}
+.fc-question{font-family:'Syne',sans-serif;font-weight:700;font-size:22px;color:#fff;line-height:1.3;margin-top:12px}
+.fc-answer{font-size:16px;color:var(--ink-mid);line-height:1.6;margin-top:10px}
+.fc-flip-hint{font-size:12px;color:rgba(255,255,255,0.35);margin-top:auto;padding-top:16px}
+.fc-actions{display:flex;gap:12px;width:100%;max-width:600px}
+.fc-btn{flex:1;padding:14px;border-radius:12px;border:none;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all 0.15s}
+.fc-btn.hard{background:var(--red-light);color:var(--red)}
+.fc-btn.ok{background:var(--cream-dark);color:var(--ink-mid)}
+.fc-btn.easy{background:var(--green-light);color:var(--green)}
+.fc-meta{display:flex;gap:10px;width:100%;max-width:600px}
+.fc-meta-chip{flex:1;background:#fff;border-radius:10px;padding:10px;text-align:center;border:1px solid rgba(0,0,0,0.05)}
+.fc-meta-chip-n{font-weight:700;font-size:18px;color:var(--ink)}
+.fc-meta-chip-l{font-size:11px;color:var(--ink-light)}
+.fc-audio-strip{width:100%;max-width:600px;background:var(--orange-light);border:1px solid var(--orange-mid);border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:14px}
+.fc-play-btn{width:40px;height:40px;border-radius:50%;background:var(--orange);border:none;color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.fc-audio-text{flex:1}
+.fc-audio-title{font-size:13px;font-weight:700;color:var(--ink)}
+.fc-audio-sub{font-size:12px;color:var(--ink-light);margin-top:2px}
+.fc-waveform{display:flex;align-items:center;gap:3px;height:24px}
+.fc-wave-bar{width:3px;border-radius:2px;background:var(--orange)}
+
+/* ============ SIMULADO PAGE ============ */
+.sim-header{background:var(--ink);border-radius:16px;padding:20px 24px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between}
+.sim-title{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;color:#fff}
+.sim-timer{background:rgba(255,255,255,0.1);border-radius:8px;padding:8px 16px;font-size:15px;font-weight:700;color:#fff}
+.sim-q-card{background:#fff;border-radius:16px;border:1px solid rgba(0,0,0,0.06);padding:24px;margin-bottom:16px}
+.sim-q-num{font-size:11px;font-weight:700;color:var(--orange);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px}
+.sim-q-text{font-size:15px;color:var(--ink);line-height:1.65;margin-bottom:18px}
+.sim-options{display:flex;flex-direction:column;gap:10px}
+.sim-opt{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-radius:10px;border:1.5px solid var(--cream-dark);cursor:pointer;transition:all 0.15s;background:#fff}
+.sim-opt:hover{border-color:var(--orange-mid);background:var(--orange-light)}
+.sim-opt.selected{border-color:var(--orange);background:var(--orange-light)}
+.sim-opt.correct{border-color:var(--green);background:var(--green-light)}
+.sim-opt.wrong{border-color:var(--red);background:var(--red-light)}
+.sim-opt-letter{width:26px;height:26px;border-radius:6px;background:var(--cream-dark);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--ink-mid);flex-shrink:0;margin-top:1px;transition:all 0.15s}
+.sim-opt.selected .sim-opt-letter{background:var(--orange);color:#fff}
+.sim-opt.correct .sim-opt-letter{background:var(--green);color:#fff}
+.sim-opt.wrong .sim-opt-letter{background:var(--red);color:#fff}
+.sim-opt-text{font-size:13.5px;color:var(--ink-mid);line-height:1.5}
+.sim-bar{display:flex;gap:8px;align-items:center;margin-bottom:20px}
+.sim-step{height:5px;border-radius:5px;flex:1;background:var(--cream-dark);transition:background 0.3s}
+.sim-step.done{background:var(--orange)}
+.sim-result{background:var(--ink);border-radius:16px;padding:32px;text-align:center}
+.sim-result-score{font-family:'Syne',sans-serif;font-weight:800;font-size:56px;color:var(--orange);margin-bottom:6px}
+.sim-result-label{font-size:16px;color:rgba(255,255,255,0.6)}
+.sim-result-msg{font-size:14px;color:rgba(255,255,255,0.5);margin-top:10px;line-height:1.6}
+
+/* ============ KIT CREATION PAGE ============ */
+.kit-steps{display:flex;gap:8px;margin-bottom:28px}
+.kit-step{flex:1;padding:12px 14px;border-radius:12px;border:1.5px solid var(--cream-dark);text-align:center;position:relative}
+.kit-step.active{border-color:var(--orange);background:var(--orange-light)}
+.kit-step.done{border-color:var(--green);background:var(--green-light)}
+.kit-step-n{font-size:11px;font-weight:700;color:var(--ink-light);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:2px}
+.kit-step.active .kit-step-n{color:var(--orange)}
+.kit-step.done .kit-step-n{color:var(--green)}
+.kit-step-label{font-size:13px;font-weight:700;color:var(--ink)}
+.upload-zone{border:2px dashed var(--cream-dark);border-radius:16px;padding:48px;text-align:center;cursor:pointer;transition:all 0.2s;margin-bottom:20px}
+.upload-zone:hover,.upload-zone.dragover{border-color:var(--orange);background:var(--orange-light)}
+.upload-icon{font-size:36px;margin-bottom:12px}
+.upload-title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.upload-sub{font-size:13px;color:var(--ink-light)}
+.form-group{margin-bottom:18px}
+.form-label{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:8px;display:block}
+.form-input{width:100%;padding:11px 14px;border-radius:10px;border:1.5px solid var(--cream-dark);font-family:'DM Sans',sans-serif;font-size:14px;color:var(--ink);outline:none;background:#fff;transition:border-color 0.15s}
+.form-input:focus{border-color:var(--orange)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.level-selector{display:flex;gap:10px}
+.level-opt{flex:1;padding:12px;border-radius:10px;border:1.5px solid var(--cream-dark);cursor:pointer;text-align:center;transition:all 0.15s}
+.level-opt:hover{border-color:var(--orange-mid)}
+.level-opt.selected{border-color:var(--orange);background:var(--orange-light)}
+.level-opt-name{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:2px}
+.level-opt-sub{font-size:11px;color:var(--ink-light)}
+.generating-state{background:var(--ink);border-radius:16px;padding:40px;text-align:center;display:none}
+.gen-title{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;color:#fff;margin-bottom:8px}
+.gen-sub{font-size:14px;color:rgba(255,255,255,0.5);margin-bottom:28px}
+.gen-steps-list{display:flex;flex-direction:column;gap:10px;text-align:left;max-width:360px;margin:0 auto 28px}
+.gen-step-row{display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,0.06)}
+.gen-step-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.gen-step-dot.pending{background:rgba(255,255,255,0.2)}
+.gen-step-dot.active{background:var(--orange);animation:pulseOrange 1.2s infinite}
+.gen-step-dot.done{background:#1A7A4A}
+.gen-step-text{font-size:13px;color:rgba(255,255,255,0.7)}
+@keyframes pulseOrange{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.2)}}
+.progress-bar{height:4px;background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;background:var(--orange);border-radius:4px;transition:width 0.5s ease}
+
+/* ============ NOTAS PAGE ============ */
+.notas-grid{display:grid;grid-template-columns:1fr 300px;gap:20px}
+.notas-table{width:100%;border-collapse:collapse}
+.notas-table th{padding:10px 14px;text-align:left;font-size:12px;font-weight:700;color:var(--ink-light);letter-spacing:0.05em;text-transform:uppercase;border-bottom:1px solid var(--cream-dark)}
+.notas-table td{padding:13px 14px;border-bottom:1px solid var(--cream);font-size:13.5px;color:var(--ink-mid)}
+.notas-table tr:hover td{background:var(--cream)}
+.nota-badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.nota-badge.good{background:var(--green-light);color:var(--green)}
+.nota-badge.warn{background:#FFF3E0;color:#E65100}
+.nota-badge.bad{background:var(--red-light);color:var(--red)}
+.peso-bar{height:6px;width:60px;background:var(--cream-dark);border-radius:4px;overflow:hidden;display:inline-block;vertical-align:middle;margin-right:6px}
+.peso-bar-fill{height:100%;background:var(--orange);border-radius:4px}
+.ia-card{background:var(--ink);border-radius:16px;padding:20px;position:sticky;top:24px}
+.ia-label{font-size:11px;text-transform:uppercase;letter-spacing:0.1em;font-weight:700;color:rgba(255,255,255,0.4);margin-bottom:14px}
+.ia-item{background:rgba(255,255,255,0.07);border-radius:10px;padding:12px;margin-bottom:10px}
+.ia-priority{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px}
+.ia-priority.high{color:#FF8C42}
+.ia-priority.med{color:#FFD166}
+.ia-priority.low{color:rgba(255,255,255,0.35)}
+.ia-item-text{font-size:13px;color:rgba(255,255,255,0.7);line-height:1.5}
+
+/* MOBILE NAV */
+.mobile-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--ink);padding:12px 20px;gap:0;z-index:100;border-top:1px solid rgba(255,255,255,0.07)}
+.mobile-nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;border:none;background:none;cursor:pointer;padding:6px 0}
+.mobile-nav-btn .mn-icon{font-size:20px;color:rgba(255,255,255,0.4);transition:color 0.15s}
+.mobile-nav-btn .mn-label{font-size:10px;color:rgba(255,255,255,0.35);font-family:'DM Sans',sans-serif;transition:color 0.15s}
+.mobile-nav-btn.active .mn-icon{color:var(--orange)}
+.mobile-nav-btn.active .mn-label{color:var(--orange)}
+
+@media(max-width:900px){
+  .sidebar{display:none}
+  .mobile-nav{display:flex}
+  .main{padding-bottom:70px}
+  .home-grid{grid-template-columns:1fr}
+  .side-area{display:none}
+  .form-row{grid-template-columns:1fr}
+  .notas-grid{grid-template-columns:1fr}
+  .ia-card{display:none}
+  .materias-grid{grid-template-columns:1fr 1fr}
+  .page{padding:16px}
+}
+@media(max-width:500px){
+  .materias-grid{grid-template-columns:1fr}
+  .fc-actions{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">C</div>
+    <div class="logo-name">Commonplace</div>
+    <div class="logo-sub">O jeito de quem trabalha estudar.</div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-label">Principal</div>
+    <button class="nav-btn active" onclick="nav('home')">
+      <span class="icon">🏠</span> Início
+    </button>
+    <button class="nav-btn" onclick="nav('materias')">
+      <span class="icon">📚</span> Matérias
+    </button>
+    <button class="nav-btn" onclick="nav('flashcards')">
+      <span class="icon">⚡</span> Flashcards
+      <span class="badge">12</span>
+    </button>
+    <button class="nav-btn" onclick="nav('simulado')">
+      <span class="icon">📝</span> Simulado
+    </button>
+    <div class="nav-label">Estudo</div>
+    <button class="nav-btn" onclick="nav('kit')">
+      <span class="icon">✨</span> Criar Kit
+    </button>
+    <button class="nav-btn" onclick="nav('notas')">
+      <span class="icon">📊</span> Painel de Notas
+    </button>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="user-card">
+      <div class="avatar">M</div>
+      <div>
+        <div class="user-name">Mariana S.</div>
+        <div class="user-role">FMU · Direito Noturno</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav">
+  <button class="mobile-nav-btn active" onclick="nav('home')">
+    <span class="mn-icon">🏠</span><span class="mn-label">Início</span>
+  </button>
+  <button class="mobile-nav-btn" onclick="nav('materias')">
+    <span class="mn-icon">📚</span><span class="mn-label">Matérias</span>
+  </button>
+  <button class="mobile-nav-btn" onclick="nav('flashcards')">
+    <span class="mn-icon">⚡</span><span class="mn-label">Cards</span>
+  </button>
+  <button class="mobile-nav-btn" onclick="nav('simulado')">
+    <span class="mn-icon">📝</span><span class="mn-label">Simulado</span>
+  </button>
+  <button class="mobile-nav-btn" onclick="nav('kit')">
+    <span class="mn-icon">✨</span><span class="mn-label">Kit</span>
+  </button>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- ====== HOME ====== -->
+<section id="page-home" class="page active">
+  <div class="hero-strip">
+    <div class="hero-tag">Commonplace</div>
+    <h1 class="hero-h1">O jeito de quem trabalha estudar.</h1>
+    <p class="hero-sub">Pra quem pega metrô lotado, trabalha o dia inteiro e ainda vai pra faculdade à noite.</p>
+    <div class="hero-row">
+      <button class="chip chip-orange" onclick="nav('kit')">✨ Criar kit de prova</button>
+      <button class="chip chip-outline" onclick="nav('flashcards')">⚡ Revisar agora</button>
+      <button class="chip chip-outline" onclick="nav('simulado')">📝 Fazer simulado</button>
+    </div>
+  </div>
+
+  <div class="home-grid">
+    <div class="feed-area">
+      <!-- Compose -->
+      <div class="compose-box">
+        <div class="compose-row">
+          <div class="compose-avatar">M</div>
+          <input class="compose-input" placeholder="Compartilha uma dica, resumo ou dificuldade..."/>
+        </div>
+        <div class="compose-actions">
+          <button class="compose-chip" style="background:#FFF0E6;color:#E85C0D">📄 Subir material</button>
+          <button class="compose-chip" style="background:#E6F1FF;color:#1A5FA8">🎧 Modo áudio</button>
+          <button class="compose-chip" style="background:#E3F4EC;color:#1A7A4A">👥 Compartilhar kit</button>
+        </div>
+      </div>
+
+      <!-- Post 1 -->
+      <div class="post-card">
+        <div class="post-header">
+          <div class="post-avatar" style="background:linear-gradient(135deg,#E85C0D,#C0392B)">M</div>
+          <div>
+            <div class="post-name">Mariana, 24</div>
+            <div class="post-meta">FMU · Direito Noturno · há 2h</div>
+          </div>
+        </div>
+        <span class="post-tag" style="background:#FFF0E6;color:#E85C0D">Direito Constitucional</span>
+        <p class="post-text">Transformei os 98 slides de Constitucional em flashcards de áudio. Vou revisar ouvindo no ônibus voltando pra casa 🙏</p>
+        <div class="kit-embed">
+          <div class="kit-embed-header">
+            <div>
+              <div class="kit-embed-name">Kit AV1 — Constitucional</div>
+              <div class="kit-embed-sub">Usado por 48 pessoas da turma</div>
+            </div>
+            <button class="btn btn-primary" style="padding:8px 14px;font-size:13px" onclick="nav('flashcards')">Abrir kit</button>
+          </div>
+          <div class="kit-stats">
+            <div class="kit-stat"><div class="kit-stat-n">42</div><div class="kit-stat-l">cards</div></div>
+            <div class="kit-stat"><div class="kit-stat-n">14</div><div class="kit-stat-l">dias</div></div>
+            <div class="kit-stat"><div class="kit-stat-n">9</div><div class="kit-stat-l">simulados</div></div>
+          </div>
+        </div>
+        <div class="post-actions">
+          <button class="post-action" onclick="this.style.color='#E85C0D';this.textContent='❤️ 24'">❤️ 23</button>
+          <button class="post-action">💬 Responder</button>
+          <button class="post-action">🔗 Salvar</button>
+        </div>
+      </div>
+
+      <!-- Post 2 -->
+      <div class="post-card">
+        <div class="post-header">
+          <div class="post-avatar" style="background:linear-gradient(135deg,#1A5FA8,#0d3d6e)">L</div>
+          <div>
+            <div class="post-name">Lucas Alves</div>
+            <div class="post-meta">UNIP · ADS Noturno · há 4h</div>
+          </div>
+        </div>
+        <span class="post-tag" style="background:#E6F1FF;color:#1A5FA8">Banco de Dados</span>
+        <p class="post-text">Alguém já organizou um kit de revisão de Banco de Dados? Tô perdido na parte de modelagem relacional 😭 A prova é sexta e ainda não entendi nada de normalização</p>
+        <div class="post-actions">
+          <button class="post-action" onclick="this.style.color='#E85C0D';this.textContent='❤️ 7'">❤️ 6</button>
+          <button class="post-action">💬 Responder (3)</button>
+          <button class="post-action">🔗 Salvar</button>
+        </div>
+      </div>
+
+      <!-- Post 3 -->
+      <div class="post-card">
+        <div class="post-header">
+          <div class="post-avatar" style="background:linear-gradient(135deg,#1A7A4A,#0d4a2a)">A</div>
+          <div>
+            <div class="post-name">Ana Lima</div>
+            <div class="post-meta">Anhanguera · Contábeis · há 6h</div>
+          </div>
+        </div>
+        <span class="post-tag" style="background:#E3F4EC;color:#1A7A4A">Contabilidade II</span>
+        <p class="post-text">Gente, o Kit de Contabilidade II que a Camila postou salvou minha vida. Tirei 7.8 na AV1, tava com 4.5 semana passada. O modo áudio no metrô é o que faz diferença mesmo 💚</p>
+        <div class="post-actions">
+          <button class="post-action" onclick="this.style.color='#E85C0D';this.textContent='❤️ 48'">❤️ 47</button>
+          <button class="post-action">💬 Responder (12)</button>
+          <button class="post-action">🔗 Salvar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="side-area">
+      <div class="plan-card">
+        <div class="plan-header">
+          <div>
+            <div class="plan-title">Seu Kit</div>
+            <div class="plan-sub">Constitucional · AV1</div>
+          </div>
+          <span class="progress-pill">82% concluído</span>
+        </div>
+        <div class="plan-body">
+          <div class="plan-item">
+            <div class="plan-item-time">Hoje · 22h30</div>
+            <div class="plan-item-text">Revisar 12 flashcards de Constitucional</div>
+          </div>
+          <div class="plan-item">
+            <div class="plan-item-time">Amanhã · Almoço</div>
+            <div class="plan-item-text">Simulado rápido de 10 questões</div>
+          </div>
+          <div class="plan-item">
+            <div class="plan-item-time">Sábado · Manhã</div>
+            <div class="plan-item-text">Sessão profunda — 45 min</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="notas-mini">
+        <div class="notas-header">
+          <div class="plan-title">Painel de Notas</div>
+          <div class="plan-sub" style="margin-top:2px">Atenção necessária</div>
+        </div>
+        <div class="notas-list">
+          <div class="nota-item danger">
+            <div class="nota-name">Contabilidade II</div>
+            <div class="nota-val danger">Nota: 5.2 · Prova peso 4 · ⚠️ Risco</div>
+          </div>
+          <div class="nota-item ok">
+            <div class="nota-name">Constitucional</div>
+            <div class="nota-val ok">Nota: 7.8 · Em dia ✓</div>
+          </div>
+          <div class="nota-item ok">
+            <div class="nota-name">Direito Civil</div>
+            <div class="nota-val ok">Nota: 8.1 · Ótimo 🎯</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="background:var(--orange-light);border-color:var(--orange-mid)">
+        <div style="font-size:12px;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px">🤖 Sugestão da IA</div>
+        <p style="font-size:13px;color:var(--ink-mid);line-height:1.6">Priorize <strong>Contabilidade II</strong> essa semana. Dedique 30 min/dia até sexta — a prova peso 4 pode salvar sua média.</p>
+        <button class="btn btn-primary" style="margin-top:12px;font-size:13px;padding:9px 16px" onclick="nav('kit')">Criar kit agora</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== MATÉRIAS ====== -->
+<section id="page-materias" class="page">
+  <div class="topbar">
+    <div>
+      <h1 class="page-title">Matérias</h1>
+      <p style="font-size:13px;color:var(--ink-light);margin-top:3px">6 matérias · Semestre 2025.1</p>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-ghost">Filtrar</button>
+      <button class="btn btn-primary" onclick="nav('kit')">+ Nova matéria</button>
+    </div>
+  </div>
+
+  <div class="materias-grid">
+    <div class="materia-card red" onclick="nav('flashcards')">
+      <div class="materia-icon" style="background:#FFF0E6">⚖️</div>
+      <div class="materia-name">Direito Constitucional</div>
+      <div class="materia-sub">Prof. Dr. Santos · 4h/sem</div>
+      <div class="nota-bar-wrap"><div class="nota-bar-fill" style="width:78%;background:#E85C0D"></div></div>
+      <div class="nota-row"><span>Nota atual</span><span class="nota-score">7.8</span></div>
+      <div class="next-prova">📅 Prova AV2 · 18 de junho</div>
+    </div>
+    <div class="materia-card red" onclick="nav('kit')">
+      <div class="materia-icon" style="background:#FDEAEA">📊</div>
+      <div class="materia-name">Contabilidade II</div>
+      <div class="materia-sub">Prof.ª Fernanda Lima · 3h/sem</div>
+      <div class="nota-bar-wrap"><div class="nota-bar-fill" style="width:52%;background:#C0392B"></div></div>
+      <div class="nota-row"><span>Nota atual</span><span class="nota-score" style="color:#C0392B">5.2 ⚠️</span></div>
+      <div class="next-prova" style="background:#FDEAEA;color:#C0392B">📅 Prova AV2 · 14 de junho</div>
+    </div>
+    <div class="materia-card blue">
+      <div class="materia-icon" style="background:#E6F1FF">💼</div>
+      <div class="materia-name">Direito Civil I</div>
+      <div class="materia-sub">Prof. Roberto Maia · 4h/sem</div>
+      <div class="nota-bar-wrap"><div class="nota-bar-fill" style="width:81%;background:#1A5FA8"></div></div>
+      <div class="nota-row"><span>Nota atual</span><span class="nota-score">8.1</span></div>
+      <div class="next-prova" style="background:#E6F1FF;color:#1A5FA8">📅 Seminário · 20 de junho</div>
+    </div>
+    <div class="materia-card green">
+      <div class="materia-icon" style="background:#E3F4EC">🌍</div>
+      <div class="materia-name">Direito Internacional</div>
+      <div class="materia-sub">Prof.ª Carla Vieira · 2h/sem</div>
+      <div class="nota-bar-wrap"><div class="nota-bar-fill" style="width:69%;background:#1A7A4A"></div></div>
+      <div class="nota-row"><span>Nota atual</span><span class="nota-score">6.9</span></div>
+      <div class="next-prova" style="background:#E3F4EC;color:#1A7A4A">📅 Trabalho · 25 de junho</div>
+    </div>
+    <div class="materia-card purple">
+      <div class="materia-icon" style="background:#F3F0FF">🏛️</div>
+      <div class="materia-name">Filosofia do Direito</div>
+      <div class="materia-sub">Prof. Marcus Telles · 2h/sem</div>
+      <div class="nota-bar-wrap"><div class="nota-bar-fill" style="width:88%;background:#7C3AED"></div></div>
+      <div class="nota-row"><span>Nota atual</span><span class="nota-score">8.8</span></div>
+      <div class="next-prova" style="background:#F3F0FF;color:#7C3AED">📅 Sem provas próximas</div>
+    </div>
+    <div class="materia-card yellow">
+      <div class="materia-icon" style="background:#FEF3C7">💰</div>
+      <div class="materia-name">Direito Tributário</div>
+      <div class="materia-sub">Prof. Eduardo Costa · 3h/sem</div>
+      <div class="nota-bar-wrap"><div class="nota-bar-fill" style="width:73%;background:#D97706"></div></div>
+      <div class="nota-row"><span>Nota atual</span><span class="nota-score">7.3</span></div>
+      <div class="next-prova" style="background:#FEF3C7;color:#D97706">📅 AV1 · 22 de junho</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FLASHCARDS ====== -->
+<section id="page-flashcards" class="page">
+  <div class="topbar">
+    <div>
+      <h1 class="page-title">Flashcards</h1>
+      <p style="font-size:13px;color:var(--ink-light);margin-top:3px">Constitucional · AV1 · Revisão FSRS</p>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-ghost" id="fc-audio-toggle" onclick="toggleAudio()">🎧 Modo Áudio</button>
+      <button class="btn btn-ghost" onclick="nav('materias')">Mudar kit</button>
+    </div>
+  </div>
+
+  <div class="fc-area">
+    <div class="fc-audio-strip" id="fc-audio-strip" style="display:none">
+      <button class="fc-play-btn" id="fc-play" onclick="togglePlay()">▶</button>
+      <div class="fc-audio-text">
+        <div class="fc-audio-title">Ouvindo: Constitucional · Card 3/12</div>
+        <div class="fc-audio-sub">Velocidade 1.3x · Fone no metrô ativado</div>
+      </div>
+      <div class="fc-waveform" id="waveform"></div>
+    </div>
+
+    <div class="fc-progress">
+      <div class="fc-dots" id="fc-dots"></div>
+      <span class="fc-count" id="fc-count">1 / 5</span>
+    </div>
+
+    <div class="fc-card-wrap">
+      <div class="fc-card" id="fc-card" onclick="flipCard()">
+        <div class="fc-front">
+          <div>
+            <div class="fc-label">Pergunta</div>
+            <div class="fc-question" id="fc-question">Qual o conceito de separação de poderes segundo Montesquieu?</div>
+          </div>
+          <div class="fc-flip-hint">Toque para revelar a resposta</div>
+        </div>
+        <div class="fc-back">
+          <div>
+            <div class="fc-label">Resposta</div>
+            <p class="fc-answer" id="fc-answer">A teoria divide o poder em três: Executivo (governa), Legislativo (cria leis) e Judiciário (aplica as leis). Nenhum poder deve ser absoluto — o controle mútuo garante a liberdade dos cidadãos.</p>
+          </div>
+          <div style="color:var(--ink-light);font-size:12px;padding-top:12px">Como foi esse card?</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc-actions" id="fc-actions" style="visibility:hidden">
+      <button class="fc-btn hard" onclick="nextCard(0)">😰 Difícil</button>
+      <button class="fc-btn ok" onclick="nextCard(1)">😐 Ok</button>
+      <button class="fc-btn easy" onclick="nextCard(2)">✅ Fácil</button>
+    </div>
+
+    <div class="fc-meta">
+      <div class="fc-meta-chip"><div class="fc-meta-chip-n" id="fc-hard-n">0</div><div class="fc-meta-chip-l">Difíceis</div></div>
+      <div class="fc-meta-chip"><div class="fc-meta-chip-n" id="fc-ok-n">0</div><div class="fc-meta-chip-l">Ok</div></div>
+      <div class="fc-meta-chip"><div class="fc-meta-chip-n" id="fc-easy-n">5</div><div class="fc-meta-chip-l">Fáceis pendentes</div></div>
+      <div class="fc-meta-chip"><div class="fc-meta-chip-n">12</div><div class="fc-meta-chip-l">cards hoje</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SIMULADO ====== -->
+<section id="page-simulado" class="page">
+  <div id="sim-active">
+    <div class="sim-header">
+      <div>
+        <div class="sim-title">Simulado — Constitucional AV1</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.5);margin-top:3px">5 questões · Estilo do Prof. Santos</div>
+      </div>
+      <div class="sim-timer" id="sim-timer">⏱ 09:41</div>
+    </div>
+
+    <div class="sim-bar" id="sim-bar"></div>
+
+    <div id="sim-questions"></div>
+
+    <div style="display:flex;justify-content:flex-end;gap:10px">
+      <button class="btn btn-ghost" onclick="resetSim()">Reiniciar</button>
+      <button class="btn btn-primary" id="sim-submit" onclick="submitSim()">Confirmar resposta</button>
+    </div>
+  </div>
+  <div id="sim-result-area" style="display:none">
+    <div class="sim-result">
+      <div class="sim-result-score" id="sim-score">4/5</div>
+      <div class="sim-result-label">Ótimo desempenho! 🎯</div>
+      <div class="sim-result-msg">Você acertou 80% das questões. O estilo do Prof. Santos foca bastante em conceitos e aplicação prática. Continue revisando os pontos que erraste.</div>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:16px;justify-content:center">
+      <button class="btn btn-ghost" onclick="resetSim()">Fazer novamente</button>
+      <button class="btn btn-primary" onclick="nav('flashcards')">Revisar flashcards</button>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CRIAR KIT ====== -->
+<section id="page-kit" class="page">
+  <div class="topbar">
+    <h1 class="page-title">Criar Kit de Prova</h1>
+  </div>
+
+  <div id="kit-form-area" style="max-width:640px">
+    <div class="kit-steps" id="kit-steps">
+      <div class="kit-step active" id="kstep-1"><div class="kit-step-n">Passo 1</div><div class="kit-step-label">Material</div></div>
+      <div class="kit-step" id="kstep-2"><div class="kit-step-n">Passo 2</div><div class="kit-step-label">Configurar</div></div>
+      <div class="kit-step" id="kstep-3"><div class="kit-step-n">Passo 3</div><div class="kit-step-label">Gerar</div></div>
+    </div>
+
+    <!-- Step 1 -->
+    <div id="kit-step-1">
+      <div class="upload-zone" id="upload-zone" onclick="fakeUpload()">
+        <div class="upload-icon">📄</div>
+        <div class="upload-title">Sobe o material da matéria</div>
+        <div class="upload-sub">PDF, foto do slide, print do quadro · até 50MB</div>
+      </div>
+      <div id="uploaded-files" style="display:none;background:#fff;border-radius:12px;border:1px solid rgba(0,0,0,0.06);padding:14px 16px;margin-bottom:16px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-size:20px">📑</span>
+          <div style="flex:1">
+            <div style="font-size:13.5px;font-weight:700;color:var(--ink)">Constitucional_slides_prof_santos.pdf</div>
+            <div style="font-size:12px;color:var(--ink-light)">98 slides · 4.2 MB · ✅ Carregado</div>
+          </div>
+          <button onclick="this.closest('#uploaded-files').style.display='none'" style="background:none;border:none;cursor:pointer;color:var(--ink-light);font-size:18px">×</button>
+        </div>
+      </div>
+      <div class="card" style="background:var(--orange-light);border-color:var(--orange-mid);margin-bottom:16px">
+        <div style="font-size:13px;font-weight:700;color:var(--orange);margin-bottom:6px">💡 Dica: sobe a prova anterior também</div>
+        <p style="font-size:13px;color:var(--ink-mid);line-height:1.5">A IA vai cruzar os slides com o estilo de questões do professor e gerar simulado muito mais preciso.</p>
+      </div>
+      <button class="btn btn-primary" onclick="goKitStep(2)">Continuar →</button>
+    </div>
+
+    <!-- Step 2 -->
+    <div id="kit-step-2" style="display:none">
+      <div class="form-group">
+        <label class="form-label">Matéria</label>
+        <input class="form-input" value="Direito Constitucional" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Data da prova</label>
+          <input class="form-input" type="date" value="2025-06-18"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nota atual</label>
+          <input class="form-input" type="number" value="7.8" step="0.1" min="0" max="10"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Peso da prova (0-4)</label>
+        <input class="form-input" type="number" value="3" min="1" max="4"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Nível de profundidade dos flashcards</label>
+        <div class="level-selector">
+          <div class="level-opt" onclick="selectLevel(this)">
+            <div class="level-opt-name">🏃 Rápido</div>
+            <div class="level-opt-sub">15 cards · 20 min/dia</div>
+          </div>
+          <div class="level-opt selected" onclick="selectLevel(this)">
+            <div class="level-opt-name">📚 Médio</div>
+            <div class="level-opt-sub">30 cards · 35 min/dia</div>
+          </div>
+          <div class="level-opt" onclick="selectLevel(this)">
+            <div class="level-opt-name">🔬 Profundo</div>
+            <div class="level-opt-sub">60 cards · 60 min/dia</div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px">
+        <button class="btn btn-ghost" onclick="goKitStep(1)">← Voltar</button>
+        <button class="btn btn-primary" onclick="goKitStep(3)">Gerar kit ✨</button>
+      </div>
+    </div>
+
+    <!-- Step 3 - Generating -->
+    <div id="kit-step-3" style="display:none">
+      <div class="generating-state" id="kit-generating" style="display:block">
+        <div class="gen-title">Gerando seu kit...</div>
+        <div class="gen-sub">Analisando 98 slides e 3 provas anteriores</div>
+        <div class="gen-steps-list" id="gen-steps-list"></div>
+        <div class="progress-bar"><div class="progress-fill" id="gen-progress" style="width:0%"></div></div>
+      </div>
+      <div id="kit-done" style="display:none">
+        <div style="background:var(--green-light);border:1px solid #a8dcc3;border-radius:16px;padding:28px;text-align:center;margin-bottom:20px">
+          <div style="font-size:36px;margin-bottom:10px">🎉</div>
+          <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:22px;color:var(--ink);margin-bottom:6px">Kit criado com sucesso!</div>
+          <div style="font-size:14px;color:var(--ink-light)">Constitucional AV1 · Plano de 14 dias</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px">
+          <div class="kit-stat" style="background:#fff;border:1px solid rgba(0,0,0,0.06);border-radius:12px;padding:16px">
+            <div class="kit-stat-n">30</div><div class="kit-stat-l">flashcards</div>
+          </div>
+          <div class="kit-stat" style="background:#fff;border:1px solid rgba(0,0,0,0.06);border-radius:12px;padding:16px">
+            <div class="kit-stat-n">14</div><div class="kit-stat-l">dias de plano</div>
+          </div>
+          <div class="kit-stat" style="background:#fff;border:1px solid rgba(0,0,0,0.06);border-radius:12px;padding:16px">
+            <div class="kit-stat-n">5</div><div class="kit-stat-l">simulados</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px">
+          <button class="btn btn-primary" onclick="nav('flashcards')">⚡ Começar a revisar</button>
+          <button class="btn btn-ghost" onclick="nav('home')">Voltar ao início</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== NOTAS ====== -->
+<section id="page-notas" class="page">
+  <div class="topbar">
+    <div>
+      <h1 class="page-title">Painel de Notas</h1>
+      <p style="font-size:13px;color:var(--ink-light);margin-top:3px">Semestre 2025.1 · Última atualização: hoje</p>
+    </div>
+    <button class="btn btn-primary">+ Adicionar matéria</button>
+  </div>
+
+  <div class="notas-grid">
+    <div>
+      <div class="card" style="margin-bottom:20px">
+        <table class="notas-table">
+          <thead>
+            <tr>
+              <th>Matéria</th>
+              <th>Nota atual</th>
+              <th>Peso AV2</th>
+              <th>Nota mínima</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-weight:600;color:var(--ink)">Constitucional</td>
+              <td><span class="nota-badge good">7.8</span></td>
+              <td><div style="display:flex;align-items:center"><div class="peso-bar"><div class="peso-bar-fill" style="width:75%"></div></div>3</div></td>
+              <td style="color:var(--ink-light)">5.5</td>
+              <td><span class="nota-badge good">✓ Em dia</span></td>
+            </tr>
+            <tr>
+              <td style="font-weight:600;color:var(--ink)">Contabilidade II</td>
+              <td><span class="nota-badge bad">5.2</span></td>
+              <td><div style="display:flex;align-items:center"><div class="peso-bar"><div class="peso-bar-fill" style="width:100%"></div></div>4</div></td>
+              <td style="color:var(--red);font-weight:600">7.8 🔥</td>
+              <td><span class="nota-badge bad">⚠️ Risco</span></td>
+            </tr>
+            <tr>
+              <td style="font-weight:600;color:var(--ink)">Direito Civil I</td>
+              <td><span class="nota-badge good">8.1</span></td>
+              <td><div style="display:flex;align-items:center"><div class="peso-bar"><div class="peso-bar-fill" style="width:50%"></div></div>2</div></td>
+              <td style="color:var(--ink-light)">4.9</td>
+              <td><span class="nota-badge good">✓ Ótimo</span></td>
+            </tr>
+            <tr>
+              <td style="font-weight:600;color:var(--ink)">Dir. Internacional</td>
+              <td><span class="nota-badge warn">6.9</span></td>
+              <td><div style="display:flex;align-items:center"><div class="peso-bar"><div class="peso-bar-fill" style="width:75%"></div></div>3</div></td>
+              <td style="color:var(--ink-light)">6.1</td>
+              <td><span class="nota-badge warn">⚡ Atenção</span></td>
+            </tr>
+            <tr>
+              <td style="font-weight:600;color:var(--ink)">Filosofia do Direito</td>
+              <td><span class="nota-badge good">8.8</span></td>
+              <td><div style="display:flex;align-items:center"><div class="peso-bar"><div class="peso-bar-fill" style="width:25%"></div></div>1</div></td>
+              <td style="color:var(--ink-light)">3.2</td>
+              <td><span class="nota-badge good">✓ Ótimo</span></td>
+            </tr>
+            <tr>
+              <td style="font-weight:600;color:var(--ink)">Dir. Tributário</td>
+              <td><span class="nota-badge warn">7.3</span></td>
+              <td><div style="display:flex;align-items:center"><div class="peso-bar"><div class="peso-bar-fill" style="width:75%"></div></div>3</div></td>
+              <td style="color:var(--ink-light)">5.7</td>
+              <td><span class="nota-badge warn">⚡ Atenção</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" style="background:var(--cream)">
+        <div style="font-size:12px;font-weight:700;color:var(--ink-light);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px">📈 Como sua média está indo</div>
+        <div style="display:flex;gap:12px">
+          <div class="kit-stat" style="background:#fff;border:1px solid rgba(0,0,0,0.06);border-radius:10px;padding:14px;flex:1;text-align:center">
+            <div style="font-size:24px;font-weight:700;color:var(--ink)">7.35</div>
+            <div style="font-size:12px;color:var(--ink-light)">Média geral</div>
+          </div>
+          <div class="kit-stat" style="background:#fff;border:1px solid rgba(0,0,0,0.06);border-radius:10px;padding:14px;flex:1;text-align:center">
+            <div style="font-size:24px;font-weight:700;color:var(--green)">4</div>
+            <div style="font-size:12px;color:var(--ink-light)">Aprovadas</div>
+          </div>
+          <div class="kit-stat" style="background:#fff;border:1px solid rgba(0,0,0,0.06);border-radius:10px;padding:14px;flex:1;text-align:center">
+            <div style="font-size:24px;font-weight:700;color:var(--red)">1</div>
+            <div style="font-size:12px;color:var(--ink-light)">Em risco</div>
+          </div>
+          <div class="kit-stat" style="background:#fff;border:1px solid rgba(0,0,0,0.06);border-radius:10px;padding:14px;flex:1;text-align:center">
+            <div style="font-size:24px;font-weight:700;color:#D97706">1</div>
+            <div style="font-size:12px;color:var(--ink-light)">Atenção</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ia-card">
+      <div class="ia-label">🤖 Sugestão da IA essa semana</div>
+      <div class="ia-item">
+        <div class="ia-priority high">🔥 Prioridade alta</div>
+        <div class="ia-item-text">Contabilidade II: você precisa de 7.8 na AV2 (peso 4). Dedique 30 min/dia até sexta. Crie um kit agora.</div>
+      </div>
+      <div class="ia-item">
+        <div class="ia-priority med">⚡ Atenção</div>
+        <div class="ia-item-text">Dir. Internacional: 6.9 com prova peso 3. Reserve 1h no sábado para revisar tratados.</div>
+      </div>
+      <div class="ia-item">
+        <div class="ia-priority low">✓ Tranquilo</div>
+        <div class="ia-item-text">Filosofia e Direito Civil estão ótimos. Mantenha o ritmo atual.</div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;margin-top:6px;justify-content:center" onclick="nav('kit')">Criar kit de Contabilidade</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+// NAV
+function nav(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.mobile-nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  const idx = {home:0,materias:1,flashcards:2,simulado:3,kit:4,notas:4};
+  const sidebtns = document.querySelectorAll('.nav-btn');
+  const mobilebtns = document.querySelectorAll('.mobile-nav-btn');
+  const pi = {home:0,materias:1,flashcards:2,simulado:3,kit:4,notas:5};
+  const mpi = {home:0,materias:1,flashcards:2,simulado:3,kit:4};
+  if (sidebtns[pi[page]]) sidebtns[pi[page]].classList.add('active');
+  if (mobilebtns[mpi[page]] !== undefined) mobilebtns[mpi[page]].classList.add('active');
+  window.scrollTo(0,0);
+  if (page === 'flashcards') initFC();
+  if (page === 'simulado') initSim();
+}
+
+// ======= FLASHCARDS =======
+const cards = [
+  {q:'Qual o conceito de separação de poderes segundo Montesquieu?', a:'A teoria divide o poder em três: Executivo (governa), Legislativo (cria leis) e Judiciário (aplica as leis). Nenhum poder deve ser absoluto — o controle mútuo garante a liberdade dos cidadãos.'},
+  {q:'O que é o princípio da dignidade da pessoa humana?', a:'Fundamento da República Brasileira (CF/88, art. 1º, III). É o valor intrínseco de todo ser humano, proibindo que a pessoa seja usada como mero instrumento. Impõe ao Estado dever de proteção e promoção.'},
+  {q:'Quais são os direitos sociais previstos no art. 6º da CF/88?', a:'Educação, saúde, alimentação, trabalho, moradia, transporte, lazer, segurança, previdência social, proteção à maternidade e infância, e assistência aos desamparados.'},
+  {q:'O que é ação direta de inconstitucionalidade (ADI)?', a:'Instrumento de controle concentrado de constitucionalidade. Julgada pelo STF, questiona lei ou ato normativo federal/estadual contrário à CF/88. Efeitos erga omnes e vinculante.'},
+  {q:'Diferença entre direitos fundamentais e direitos humanos?', a:'Direitos humanos são consagrados em âmbito internacional (tratados). Direitos fundamentais são os positivados na CF de cada Estado. Todo direito fundamental é direito humano, mas nem todo direito humano é fundamental em todos os países.'}
+];
+let fcIdx = 0, fcFlipped = false, fcHard = 0, fcOk = 0;
+
+function initFC() {
+  fcIdx = 0; fcFlipped = false; fcHard = 0; fcOk = 0;
+  updateFC();
+  buildDots();
+  document.getElementById('fc-hard-n').textContent = 0;
+  document.getElementById('fc-ok-n').textContent = 0;
+  document.getElementById('fc-easy-n').textContent = cards.length;
+}
+function buildDots() {
+  const d = document.getElementById('fc-dots');
+  d.innerHTML = '';
+  cards.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'fc-dot';
+    dot.style.background = i < fcIdx ? '#1A7A4A' : i === fcIdx ? '#E85C0D' : '#EDE8DF';
+    dot.style.width = i === fcIdx ? '24px' : '8px';
+    d.appendChild(dot);
+  });
+}
+function updateFC() {
+  const card = document.getElementById('fc-card');
+  card.classList.remove('flipped');
+  fcFlipped = false;
+  document.getElementById('fc-actions').style.visibility = 'hidden';
+  document.getElementById('fc-question').textContent = cards[fcIdx].q;
+  document.getElementById('fc-answer').textContent = cards[fcIdx].a;
+  document.getElementById('fc-count').textContent = (fcIdx+1) + ' / ' + cards.length;
+  buildDots();
+}
+function flipCard() {
+  const card = document.getElementById('fc-card');
+  fcFlipped = !fcFlipped;
+  card.classList.toggle('flipped');
+  document.getElementById('fc-actions').style.visibility = fcFlipped ? 'visible' : 'hidden';
+}
+function nextCard(type) {
+  if (type === 0) fcHard++;
+  else if (type === 1) fcOk++;
+  document.getElementById('fc-hard-n').textContent = fcHard;
+  document.getElementById('fc-ok-n').textContent = fcOk;
+  document.getElementById('fc-easy-n').textContent = cards.length - fcIdx - 1;
+  if (fcIdx < cards.length - 1) {
+    fcIdx++;
+    updateFC();
+  } else {
+    const card = document.getElementById('fc-card');
+    card.querySelector('.fc-question').textContent = '🎉 Sessão concluída!';
+    card.querySelector('.fc-answer').textContent = 'Você revisou todos os cards. O sistema FSRS agendou a próxima revisão para amanhã às 07h30 — perfeito pro metrô.';
+    card.classList.remove('flipped');
+    fcFlipped = false;
+    document.getElementById('fc-actions').style.visibility = 'hidden';
+    buildDots();
+  }
+}
+
+// AUDIO MODE
+let audioOn = false, playingAudio = false;
+function toggleAudio() {
+  audioOn = !audioOn;
+  const strip = document.getElementById('fc-audio-strip');
+  strip.style.display = audioOn ? 'flex' : 'none';
+  if (audioOn) buildWave();
+}
+function buildWave() {
+  const w = document.getElementById('waveform');
+  w.innerHTML = '';
+  for (let i = 0; i < 16; i++) {
+    const b = document.createElement('div');
+    b.className = 'fc-wave-bar';
+    const h = playingAudio ? (4 + Math.random() * 18) : 4;
+    b.style.height = h + 'px';
+    w.appendChild(b);
+  }
+  if (playingAudio) setTimeout(buildWave, 200);
+}
+function togglePlay() {
+  playingAudio = !playingAudio;
+  document.getElementById('fc-play').textContent = playingAudio ? '⏸' : '▶';
+  if (playingAudio) buildWave();
+}
+
+// ======= SIMULADO =======
+const simQs = [
+  {q:'Segundo a Constituição Federal de 1988, qual é o fundamento da República que garante que nenhuma pessoa seja usada como instrumento pelo Estado?', opts:['Soberania','Cidadania','Dignidade da pessoa humana','Pluralismo político'],correct:2},
+  {q:'O controle concentrado de constitucionalidade no Brasil é exercido principalmente por qual órgão?', opts:['Tribunal de Justiça Estadual','Superior Tribunal de Justiça (STJ)','Supremo Tribunal Federal (STF)','Tribunal Regional Federal'],correct:2},
+  {q:'O princípio da separação dos poderes, previsto no art. 2º da CF/88, estabelece a independência e a harmonia entre:', opts:['Executivo, Legislativo e Judiciário','Federal, Estadual e Municipal','Executivo e Legislativo apenas','Executivo, Judiciário e Ministério Público'],correct:0},
+  {q:'Os direitos sociais previstos no art. 6º da CF/88 incluem, EXCETO:', opts:['Educação e saúde','Moradia e alimentação','Livre iniciativa comercial','Assistência aos desamparados'],correct:2},
+  {q:'Em relação às emendas constitucionais, é CORRETO afirmar que:', opts:['Podem abolir direitos fundamentais se aprovadas por maioria simples','Não podem abolir cláusulas pétreas','São aprovadas por maioria simples em turno único','Possuem hierarquia superior às leis complementares apenas'],correct:1}
+];
+let simAnswers = [], simRevealed = false, simTime = 581;
+let simInterval;
+
+function initSim() {
+  simAnswers = new Array(simQs.length).fill(-1);
+  simRevealed = false;
+  simTime = 581;
+  clearInterval(simInterval);
+  document.getElementById('sim-result-area').style.display = 'none';
+  document.getElementById('sim-active').style.display = 'block';
+  document.getElementById('sim-submit').textContent = 'Confirmar resposta';
+  renderSim();
+  simInterval = setInterval(() => {
+    simTime--;
+    const m = Math.floor(simTime/60).toString().padStart(2,'0');
+    const s = (simTime%60).toString().padStart(2,'0');
+    document.getElementById('sim-timer').textContent = '⏱ ' + m + ':' + s;
+    if (simTime <= 0) submitSim();
+  }, 1000);
+}
+
+function renderSim() {
+  const bar = document.getElementById('sim-bar');
+  bar.innerHTML = '';
+  simQs.forEach((_,i) => {
+    const d = document.createElement('div');
+    d.className = 'sim-step' + (simAnswers[i] >= 0 ? ' done' : '');
+    bar.appendChild(d);
+  });
+  const qArea = document.getElementById('sim-questions');
+  qArea.innerHTML = '';
+  simQs.forEach((q, qi) => {
+    const div = document.createElement('div');
+    div.className = 'sim-q-card';
+    div.innerHTML = '<div class="sim-q-num">Questão ' + (qi+1) + ' de ' + simQs.length + '</div><div class="sim-q-text">' + q.q + '</div><div class="sim-options" id="opts-' + qi + '"></div>';
+    qArea.appendChild(div);
+    const opts = document.getElementById('opts-' + qi);
+    q.opts.forEach((opt, oi) => {
+      const o = document.createElement('div');
+      let cls = 'sim-opt';
+      if (simRevealed) {
+        if (oi === q.correct) cls += ' correct';
+        else if (oi === simAnswers[qi] && oi !== q.correct) cls += ' wrong';
+      } else if (simAnswers[qi] === oi) cls += ' selected';
+      o.className = cls;
+      o.innerHTML = '<div class="sim-opt-letter">' + ['A','B','C','D'][oi] + '</div><div class="sim-opt-text">' + opt + '</div>';
+      if (!simRevealed) o.onclick = () => { simAnswers[qi] = oi; renderSim(); };
+      opts.appendChild(o);
+    });
+  });
+}
+
+function submitSim() {
+  clearInterval(simInterval);
+  simRevealed = true;
+  renderSim();
+  const correct = simAnswers.filter((a,i) => a === simQs[i].correct).length;
+  document.getElementById('sim-score').textContent = correct + '/' + simQs.length;
+  const msgs = ['','','Bom trabalho! Revise os conceitos que erraste.','Ótimo desempenho! 🎯 Continue assim.','Excelente! 🔥','Perfeito! 🏆'];
+  document.querySelector('.sim-result-label').textContent = msgs[correct] || 'Continue estudando!';
+  setTimeout(() => {
+    document.getElementById('sim-active').style.display = 'none';
+    document.getElementById('sim-result-area').style.display = 'block';
+  }, 1800);
+}
+
+function resetSim() { initSim(); }
+
+// ======= KIT CREATION =======
+function fakeUpload() {
+  document.getElementById('uploaded-files').style.display = 'block';
+}
+function goKitStep(n) {
+  [1,2,3].forEach(i => {
+    document.getElementById('kit-step-' + i).style.display = i === n ? 'block' : 'none';
+    const s = document.getElementById('kstep-' + i);
+    s.classList.remove('active','done');
+    if (i < n) s.classList.add('done');
+    else if (i === n) s.classList.add('active');
+  });
+  if (n === 3) startGenerating();
+}
+function selectLevel(el) {
+  document.querySelectorAll('.level-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+const genStepsData = [
+  'Lendo 98 slides do professor...',
+  'Analisando estilo das provas anteriores...',
+  'Gerando 30 flashcards (texto + áudio)...',
+  'Criando plano de 14 dias...',
+  'Montando simulado com 9 questões...',
+  'Finalizando revisão FSRS...'
+];
+function startGenerating() {
+  const list = document.getElementById('gen-steps-list');
+  list.innerHTML = '';
+  genStepsData.forEach((s,i) => {
+    const d = document.createElement('div');
+    d.className = 'gen-step-row';
+    d.innerHTML = '<div class="gen-step-dot pending" id="gdot-' + i + '"></div><div class="gen-step-text">' + s + '</div>';
+    list.appendChild(d);
+  });
+  let step = 0;
+  const fill = document.getElementById('gen-progress');
+  function tick() {
+    if (step > 0) document.getElementById('gdot-' + (step-1)).className = 'gen-step-dot done';
+    if (step < genStepsData.length) {
+      document.getElementById('gdot-' + step).className = 'gen-step-dot active';
+      fill.style.width = Math.round((step+1)/genStepsData.length*100) + '%';
+      step++;
+      setTimeout(tick, 700 + Math.random()*400);
+    } else {
+      document.getElementById('kit-generating').style.display = 'none';
+      document.getElementById('kit-done').style.display = 'block';
+    }
+  }
+  tick();
+}
+</script>
+</body>
+</html>
